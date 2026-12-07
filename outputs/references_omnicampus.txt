@@ -1,0 +1,7 @@
+https://weblab.t.u-tokyo.ac.jp/en/
+https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
+https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html
+https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
+https://papers.nips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html
+https://scikit-learn.org/stable/modules/ensemble.html
+https://www.fuqua.duke.edu/centers/teradata-center-customer-relationship-management

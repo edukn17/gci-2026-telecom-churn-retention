@@ -1,0 +1,150 @@
+{
+  "proposals": [
+    {
+      "name": "Proposal 1: Rule-Based Mass Retention (No ML)",
+      "mechanism": "Descuento gen\u00e9rico ($35) a todos los clientes con equipo >1 a\u00f1o o ca\u00edda de uso.",
+      "target_desc": "~65% de la base (sin priorizaci\u00f3n)",
+      "n_targeted": 65745,
+      "churn_rate_targeted": 0.5249828884325805,
+      "avg_arpu_targeted": 56.880482546208306,
+      "saved_customers": 5177,
+      "total_cost": 2301075.0,
+      "saved_rev_gross": 3490399.987500087,
+      "saved_margin": 2094239.992500052,
+      "net_profit": -206835.0074999479,
+      "roi_pct": -8.988625207781055
+    },
+    {
+      "name": "Proposal 2: ML Risk-Only Targeting (Top 20% Risk)",
+      "mechanism": "Oferta est\u00e1ndar ($50) al Top 20% con mayor probabilidad de churn, sin ponderar ARPU.",
+      "target_desc": "Top 20% por P(churn) (20,000 clientes)",
+      "n_targeted": 20000,
+      "churn_rate_targeted": 0.75725,
+      "avg_arpu_targeted": 55.77176770834075,
+      "saved_customers": 3029,
+      "total_cost": 1000000.0,
+      "saved_rev_gross": 2004641.560000476,
+      "saved_margin": 1202784.9360002854,
+      "net_profit": 202784.93600028544,
+      "roi_pct": 20.278493600028543
+    },
+    {
+      "name": "Proposal 3: Value-Weighted ML + Tailored Playbooks (Top 15%)",
+      "mechanism": "Ranking por P\u00e9rdida Esperada (P(churn) \u00d7 CLV_12m) + oferta personalizada por causa SHAP (Upgrade, Right-Sizing, VIP Check-in).",
+      "target_desc": "Top 15% por Riesgo \u00d7 Valor (15,000 clientes)",
+      "n_targeted": 15000,
+      "churn_rate_targeted": 0.585,
+      "avg_arpu_targeted": 128.06995777784334,
+      "saved_customers": 1747,
+      "total_cost": 509550.0,
+      "saved_rev_gross": 2538951.771000768,
+      "saved_margin": 1523371.0626004608,
+      "net_profit": 1013821.0626004608,
+      "roi_pct": 198.96400011784138
+    }
+  ],
+  "sensitivity": [
+    {
+      "scenario": "Conservative (50% of base save rate, ~10%)",
+      "saved_customers": 874,
+      "cost": 509550.0,
+      "saved_margin": 761685.5313002304,
+      "net_profit": 252135.53130023042,
+      "roi_pct": 49.4820000589207
+    },
+    {
+      "scenario": "Base Case (~20% save rate)",
+      "saved_customers": 1747,
+      "cost": 509550.0,
+      "saved_margin": 1523371.0626004608,
+      "net_profit": 1013821.0626004608,
+      "roi_pct": 198.96400011784138
+    },
+    {
+      "scenario": "Optimistic (150% of base save rate, ~30%)",
+      "saved_customers": 2621,
+      "cost": 509550.0,
+      "saved_margin": 2285056.5939006913,
+      "net_profit": 1775506.5939006913,
+      "roi_pct": 348.4460001767621
+    }
+  ],
+  "playbook_breakdown": {
+    "Plan Right-Sizing (Bill Shock)": {
+      "customers": 11065,
+      "avg_arpu": 138.24,
+      "churn_rate": 0.56,
+      "avg_cost": 30.0
+    },
+    "Handset Upgrade + 12m Lock-in": {
+      "customers": 1560,
+      "avg_arpu": 94.63,
+      "churn_rate": 0.7,
+      "avg_cost": 65.0
+    },
+    "Proactive Silent-Churn Check-in": {
+      "customers": 1385,
+      "avg_arpu": 100.91,
+      "churn_rate": 0.64,
+      "avg_cost": 30.0
+    },
+    "Loyalty Credit + ASL Protection": {
+      "customers": 990,
+      "avg_arpu": 105.12,
+      "churn_rate": 0.6,
+      "avg_cost": 35.0
+    }
+  },
+  "sweep": {
+    "k_pct": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "p3_profit": [
+      0.5916839464002399,
+      0.8573862174004367,
+      1.013821062600461,
+      1.1156384476004395,
+      1.1806943992003933,
+      1.2136009748003194,
+      1.16707686900037,
+      1.031032637200367
+    ],
+    "p3_roi": [
+      372.538294601127,
+      261.53777698480496,
+      198.96400011784138,
+      156.93324625129264,
+      128.44105512106538,
+      106.23722806498179,
+      72.29615740570961,
+      49.09562330422453
+    ],
+    "p2_profit": [
+      0.039107222000191975,
+      0.0985738000001657,
+      0.16314252600035759,
+      0.20278493600028544,
+      0.22561084000002174,
+      0.2212159140000192,
+      0.17705334400004288,
+      0.09773679200028348
+    ],
+    "p2_roi": [
+      15.64288880007679,
+      19.71476000003314,
+      21.75233680004768,
+      20.278493600028543,
+      18.048867200001737,
+      14.747727600001278,
+      8.852667200002145,
+      3.9094716800113396
+    ]
+  }
+}

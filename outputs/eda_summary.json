@@ -1,0 +1,61 @@
+{
+  "n_rows": 100000,
+  "n_cols": 106,
+  "churn_rate": 0.49562,
+  "total_monthly_rev": 5851035.450000222,
+  "churned_monthly_rev": 2870795.533333365,
+  "annualized_rev_at_risk": 34449546.40000038,
+  "top25_rev_share": 0.4853240694629783,
+  "top50_rev_share": 0.727134632750966,
+  "claims": {
+    "eqpdays": {
+      "churn0_mean": 363.280924717965,
+      "churn0_median": 310.0,
+      "churn1_mean": 421.08952423227475,
+      "churn1_median": 366.0,
+      "p_val_welch": 1.043936807357362e-279,
+      "p_val_mw": 0.0,
+      "n_missing": 1
+    },
+    "change_mou": {
+      "churn0_mean": -5.344264974278865,
+      "churn0_median": -3.0,
+      "churn1_mean": -22.75900260482358,
+      "churn1_median": -10.0,
+      "p_val_welch": 3.917158524744842e-23,
+      "p_val_mw": 6.058379168751889e-59,
+      "n_missing": 891
+    },
+    "custcare_Mean": {
+      "churn0_mean": 1.982599098548951,
+      "churn0_median": 0.0,
+      "churn1_mean": 1.5956882288717364,
+      "churn1_median": 0.0,
+      "p_val_welch": 1.0696577445539303e-30,
+      "p_val_mw": 5.949386388543518e-70,
+      "n_missing": 0
+    },
+    "ovrrev_Mean": {
+      "churn0_mean": 12.842879128085203,
+      "churn0_median": 0.8,
+      "churn1_mean": 14.290903694464603,
+      "churn1_median": 1.2,
+      "p_val_welch": 6.943733636903114e-14,
+      "p_val_mw": 2.021573085678817e-11,
+      "n_missing": 357
+    }
+  },
+  "missing_gt0_count": 43,
+  "top_missing": {
+    "numbcars": 49.37,
+    "dwllsize": 38.31,
+    "HHstatin": 37.92,
+    "ownrent": 33.71,
+    "dwlltype": 31.91,
+    "lor": 30.19,
+    "income": 25.44,
+    "adults": 23.02,
+    "infobase": 22.08,
+    "hnd_webcap": 10.19
+  }
+}

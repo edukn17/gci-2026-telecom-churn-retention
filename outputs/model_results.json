@@ -1,0 +1,137 @@
+{
+  "models": [
+    {
+      "name": "Logistic Regression (Baseline)",
+      "cv_auc": 0.6379188587876259,
+      "test_auc": 0.637505168400241,
+      "test_prauc": 0.617921844021556,
+      "f1": 0.591300800571108,
+      "prec_top20": 0.66075,
+      "recall_top20": 0.2666464891041162,
+      "lift_top20": 1.333232445520581,
+      "notes": "Baseline lineal interpretable; no captura interacciones no lineales (ej. tenure \u00d7 eqpdays)."
+    },
+    {
+      "name": "Random Forest",
+      "cv_auc": 0.6847260968417894,
+      "test_auc": 0.6867133590825273,
+      "test_prauc": 0.6745736100594724,
+      "f1": 0.6341415042887599,
+      "prec_top20": 0.72075,
+      "recall_top20": 0.2908595641646489,
+      "lift_top20": 1.4542978208232447,
+      "notes": "Captura no linealidades, pero inferior a gradient boosting en precisi\u00f3n probabil\u00edstica."
+    },
+    {
+      "name": "XGBoost",
+      "cv_auc": 0.7041654882951977,
+      "test_auc": 0.7034770072594422,
+      "test_prauc": 0.6956741859961426,
+      "f1": 0.6409779163941848,
+      "prec_top20": 0.74975,
+      "recall_top20": 0.3025625504439064,
+      "lift_top20": 1.512812752219532,
+      "notes": "Alto rendimiento tabular y buen ranking de riesgo en el Top 20%."
+    },
+    {
+      "name": "LightGBM (Tuned)",
+      "cv_auc": 0.7058272230217626,
+      "test_auc": 0.7042823996290273,
+      "test_prauc": 0.6977219302408686,
+      "f1": 0.6441172035985324,
+      "prec_top20": 0.75,
+      "recall_top20": 0.3026634382566586,
+      "lift_top20": 1.513317191283293,
+      "notes": "Excelente velocidad, escalabilidad y compatibilidad directa con TreeSHAP."
+    },
+    {
+      "name": "CatBoost",
+      "cv_auc": 0.7035615570567122,
+      "test_auc": 0.7030436937036404,
+      "test_prauc": 0.6964046709875648,
+      "f1": 0.6441472906895519,
+      "prec_top20": 0.75125,
+      "recall_top20": 0.3031678773204197,
+      "lift_top20": 1.5158393866020985,
+      "notes": "Manejo nativo de variables categ\u00f3ricas (area, crclscod, hnd_webcap, ethnic) con fuerte regularizaci\u00f3n."
+    },
+    {
+      "name": "Ensemble (LGB + CB + XGB)",
+      "cv_auc": 0.7075093830621407,
+      "test_auc": 0.7062792542654504,
+      "test_prauc": 0.6997038578837677,
+      "f1": 0.6456179098484088,
+      "prec_top20": 0.75725,
+      "recall_top20": 0.30558918482647296,
+      "lift_top20": 1.5279459241323647,
+      "notes": "Ensamble ponderado (40% LGBM + 40% CatBoost + 20% XGBoost); maximiza AUC y estabilidad en deciles altos."
+    }
+  ],
+  "top_shap": {
+    "eqpdays": 0.1905,
+    "mou_change_pct": 0.16257,
+    "months": 0.15097,
+    "mou_recent_vs_life": 0.12267,
+    "hnd_price": 0.07152,
+    "mrc_to_rev_ratio": 0.06809,
+    "drop_vce_Mean": 0.0664,
+    "crclscod": 0.06618,
+    "lor": 0.06012,
+    "totmrc_Mean": 0.06004,
+    "eqp_tenure_ratio": 0.0587,
+    "avgqty": 0.05274,
+    "phones_per_year": 0.04802,
+    "completion_rate": 0.04668,
+    "rev_change_pct": 0.04641
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "title": "Problema A: Calidad de Red (Llamadas Ca\u00eddas/Bloqueadas)",
+      "n": 24962,
+      "churn_rate": 0.5194695937825494,
+      "arpu": 58.82406782097656,
+      "monthly_rev_lost": 757264.9708332471,
+      "selected": false
+    },
+    {
+      "id": "B",
+      "title": "Problema B: 'Bill Shock' por Cargos de Exceso (ovrrev >= $30)",
+      "n": 13874,
+      "churn_rate": 0.5263082023929653,
+      "arpu": 126.10409434915238,
+      "monthly_rev_lost": 907852.8166667,
+      "selected": false
+    },
+    {
+      "id": "C",
+      "title": "Problema C: Retenci\u00f3n Reactiva Ciega ('Silent Churn')",
+      "n": 55692,
+      "churn_rate": 0.5176147382029735,
+      "arpu": 49.13754959207361,
+      "monthly_rev_lost": 1405782.3258333723,
+      "selected": false
+    },
+    {
+      "id": "D",
+      "title": "Problema D (ELEGIDO): Fuga Silenciosa en Clientes de Alto Valor por Equipos Obsoletos y Ca\u00edda de Uso",
+      "n": 41100,
+      "churn_rate": 0.5069586374695864,
+      "arpu": 89.27747785888857,
+      "monthly_rev_lost": 1849419.14750017,
+      "selected": true
+    }
+  ],
+  "deciles": {
+    "10": 0.177,
+    "9": 0.3085,
+    "8": 0.3775,
+    "7": 0.416,
+    "6": 0.4645,
+    "5": 0.5155,
+    "4": 0.5615,
+    "3": 0.621,
+    "2": 0.698,
+    "1": 0.8165
+  }
+}
